@@ -53,6 +53,70 @@ python src/bot.py
 
 On Windows PowerShell, activate the venv with `.\.venv\Scripts\Activate.ps1`.
 
+## Welcome Card Dashboard (´▽`)ノ
+
+The dashboard is served by Miki's built-in `aiohttp` web server. It runs in the same
+process as the Discord bot and, with Docker Compose, in the same `miki-bot` container;
+there is no separate dashboard service. Its HTTP listener uses port `8090`, separate
+from the bot's outbound Discord Gateway connection. By default, the host only accepts
+connections from the local machine at `http://127.0.0.1:8090`.
+
+To enable the dashboard locally:
+
+1. In the Discord Developer Portal, open the bot's application and add this exact
+   OAuth2 redirect URL: `http://localhost:8090/oauth/callback`.
+2. Copy the application's OAuth2 Client ID and Client Secret into `.env`:
+
+   ```env
+   DASHBOARD_CLIENT_ID=your_application_client_id
+   DASHBOARD_CLIENT_SECRET=your_application_client_secret
+   DASHBOARD_REDIRECT_URI=http://localhost:8090/oauth/callback
+   DASHBOARD_HOST=127.0.0.1
+   DASHBOARD_PORT=8090
+   DASHBOARD_HOST_PORT=8090
+   ```
+
+3. Restart Miki, open `http://localhost:8090`, and sign in with Discord.
+
+The dashboard only lists servers where the signed-in user is an administrator and
+Miki is already present. Enable **Server Members Intent** for the bot in the Developer
+Portal. Miki also needs **View Channel**, **Send Messages**, and **Attach Files** in the
+designated welcome channel.
+
+Card settings are saved per server. Template variables are `{user}`, `{server}`,
+`{member_count}`, and `{member_count:04d}`. Backgrounds accept PNG, JPEG, or WebP;
+fonts accept TTF or OTF. Upload files from your computer, or import a direct HTTPS
+asset URL. Google Fonts CSS and web-page URLs are not font files: download a font
+family from Google Fonts, extract the archive, and upload a `.ttf` or `.otf` file.
+Asset downloads are limited to 8 MiB and are stored under
+`data/welcome_assets/<guild_id>/`. Preview renders without saving card settings;
+**Save changes** applies them to future joins, and **Send test card** posts a preview
+to the selected channel. (｡•̀ᴗ-)✧
+
+### Public access for other servers
+
+The dashboard can serve administrators of any server where Miki is installed, but it
+is currently reachable only from the bot host. To let people access it from the
+internet, run Miki on a publicly hosted server and give the dashboard a public HTTPS
+hostname, such as `welcome.example.com`. You do not need to host the frontend
+separately: Cloudflare Tunnel or an HTTPS reverse proxy can forward that hostname to
+Miki's local dashboard listener on port `8090`. Cloudflare Tunnel can publish a
+hostname to a local service without exposing that service's port directly.
+
+For a public hostname, register the exact callback URL in the Discord Developer
+Portal and update the environment:
+
+```env
+DASHBOARD_REDIRECT_URI=https://welcome.example.com/oauth/callback
+```
+
+The dashboard must remain reachable at that callback URL over HTTPS. Keep the
+application's Discord OAuth checks enabled; the dashboard verifies server
+administration and that Miki is in the server. The current implementation stores
+login sessions and OAuth state in process memory, so public deployment should use a
+single Miki dashboard instance. Running multiple replicas will require shared session
+storage first. (ง'̀-'́)ง
+
 ## Docker
 
 ```bash
@@ -61,42 +125,8 @@ docker compose logs -f miki-bot
 docker compose down
 ```
 
-Docker stores runtime data in the `miki-data` volume at `/app/data/miki.db`.
-
-## Welcome-card dashboard (foundation)
-
-The dashboard is a local-only web service backed by PostgreSQL. It currently has no
-Discord authentication, so do not expose it to the internet. Start it with:
-
-```bash
-docker compose up -d postgres miki-dashboard
-```
-
-Open `http://127.0.0.1:8081`, enter a Discord server ID, then edit and save its
-welcome-card settings. The dashboard applies the PostgreSQL migrations automatically.
-For delivery to work, enable **Server Members Intent** for Miki in the Discord
-Developer Portal, then rebuild the bot after saving a card:
-
-```bash
-docker compose up -d --build miki-bot
-```
-
-Miki must have **View Channel**, **Send Messages**, and **Attach Files** in the
-configured welcome channel. Available template variables are `{user}` and `{server}`.
-The dashboard's **Send test card** button sends through Miki itself and reports the
-request/result in `docker compose logs -f miki-bot`. Set a long, matching
-`INTERNAL_API_TOKEN` in `.env` before exposing this stack beyond local development.
-You can confirm a saved card directly in the database:
-
-```bash
-docker compose exec postgres psql -U miki -d miki -c "SELECT guild_id, enabled, channel_id, title, updated_at FROM guild_welcome_cards;"
-```
-
-Run the real PostgreSQL persistence test against the Compose database with:
-
-```bash
-TEST_POSTGRES_DATABASE_URL=postgresql://miki:replace_with_a_long_secret@127.0.0.1:5432/miki pytest tests/test_welcome_cards_postgres.py
-```
+Docker stores runtime data in the local `./data` directory mounted at `/app/data`.
+Welcome-card images and fonts are stored there as well.
 
 ## Quality Checks
 

@@ -1,6 +1,14 @@
-# Changelog de BOT_MIKI
+# Miki Bot Changelog
 
-This document records all versions of **BOT_MIKI** and its changes.
+This document records releases of **Miki** and their changes.
+
+## [Welcome Card Dashboard] - 2026-11-30
+
+- **Dashboard**: Added a web editor served by the bot process on HTTP port `8090`; Docker runs it in the existing `miki-bot` container (´▽`)ノ
+- **Access control**: Added Discord OAuth sign-in and server-admin checks. Users can edit cards only in servers where Miki is installed.
+- **Card editor**: Added per-server welcome channels, message templates, colors, background uploads, font uploads, previews, and test sends.
+- **Fonts and assets**: Added direct HTTPS asset imports and local uploads. Google Fonts families can be downloaded and uploaded as TTF or OTF files; CSS URLs and WOFF2 files are not accepted.
+- **Deployment**: Documented local-only access and public HTTPS hosting through a hostname and reverse proxy or Cloudflare Tunnel. OAuth sessions currently live in process memory, so the dashboard runs as a single instance. (｡•̀ᴗ-)✧
 
 ## [Café de Miki rename] - 2026-10-15
 
@@ -44,8 +52,6 @@ This document records all versions of **BOT_MIKI** and its changes.
 - **UX**: Added pink Social Link information embeds and level-up notifications using
   Miki's kaomoji style.
 - **Database**: Added dedicated Social Link tables, interaction history, and migrations.
-- **Welcome Cards**: Included the Welcome Card dashboard foundation and setup changes
-  introduced on `main` as part of the 2.3 release history.
 - **Compatibility**: Replaced the incompatible runtime SQLite adapter with an async-facing
   `sqlite3` adapter for the current Python runtime.
 

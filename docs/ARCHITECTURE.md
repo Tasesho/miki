@@ -8,7 +8,7 @@ Miki uses one codebase for development, staging, and production. Runtime behavio
 - `src/app.py`: dependency container. It wires settings, database, repositories, services, and external clients.
 - `src/config.py`: centralized environment loading and validation.
 - `src/modules/`: Discord Cogs. These should stay thin and handle Discord-specific input/output only.
-- `src/services/`: business logic reusable by Discord and a future dashboard.
+- `src/services/`: business logic reusable across Discord modules.
 - `src/repositories/`: data access boundaries. SQL belongs here, not in commands.
 - `src/database/`: SQLite connection and migration runner.
 - `src/setup/`: future interactive setup flow primitives. No setup command is registered yet.
@@ -43,7 +43,7 @@ SQLite remains the runtime database. The connection uses:
 - busy timeout
 - configurable database path
 
-Migrations live in `src/database/migrations/sqlite/` and are tracked in `schema_migrations`. PostgreSQL migration files remain separate under `src/database/migrations/postgresql/`.
+Migrations live in `src/database/migrations/sqlite/` and are tracked in `schema_migrations`.
 
 ## Guild Foundation
 
@@ -73,7 +73,3 @@ reactions, replies, and mentions idempotent. The public commands live in the
 
 Detailed rules and user-facing commands are documented in
 [Social Links](SOCIAL_LINKS.md).
-
-## Dashboard Readiness
-
-A future web dashboard should import and reuse services from `src/services/` and repositories from `src/repositories/`. It should not duplicate command logic from `src/modules/`.
