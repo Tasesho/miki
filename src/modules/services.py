@@ -458,7 +458,6 @@ class Services(commands.Cog):
             "fortune_channel_id",
             "general_channel_id",
             "logs_channel_id",
-            "welcome_channel_id",
         }
         if key in channel_settings:
             match = re.search(r"<#(\d+)>", value)

@@ -2,7 +2,6 @@ class GuildSettingsService:
     DEFAULTS = {
         "leaderboard_channel_id": None,
         "logs_channel_id": None,
-        "welcome_channel_id": None,
         "fortune_channel_id": None,
         "general_channel_id": None,
         "leaderboard_hour": "0",

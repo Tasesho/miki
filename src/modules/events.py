@@ -7,6 +7,12 @@ from datetime import datetime
 import discord
 from discord.ext import commands, tasks
 
+from services.welcome_card import (
+    WelcomeCardConfig,
+    generate_welcome_card,
+    guild_asset_directory,
+)
+
 
 class Events(commands.Cog):
     def __init__(self, bot):
@@ -15,7 +21,6 @@ class Events(commands.Cog):
         self.guild_settings = bot.app.services.guild_settings
         self.leaderboard_service = bot.app.services.leaderboard
         self.triggers = bot.app.services.triggers
-        self.welcome_cards = bot.app.services.welcome_cards
         self.fortunes = [
             "La vida es como un café, su valor no se establece por lo caliente que está, sino por cuánto tiempo permanece en tu taza. (´▽`)",
             "No busques a alguien que resuelva tus problemas; busca a alguien que nunca te deje enfrentarlos solo. (ง'̀-'́)ง",
@@ -141,15 +146,56 @@ class Events(commands.Cog):
                 break
 
     @commands.Cog.listener()
-    async def on_member_join(self, member: discord.Member):
+    async def on_member_join(self, member: discord.Member) -> None:
         if member.bot:
             return
+
         try:
-            sent = await self.welcome_cards.send(member)
-            if sent:
-                logging.info("Sent welcome card for %s in %s", member, member.guild.name)
+            raw_config = await self.bot.app.repositories.guilds.get_setting(
+                member.guild.id, "welcome_card_config"
+            )
+            config = WelcomeCardConfig.from_json(raw_config)
+            if not config.enabled:
+                return
+            me = member.guild.me
+            if me is None:
+                return
+            if config.channel_id:
+                channel = member.guild.get_channel(int(config.channel_id))
+                if not isinstance(channel, discord.TextChannel) or not self._can_send_welcome_card(
+                    channel, me
+                ):
+                    logging.warning(
+                        "Configured welcome channel is unavailable for %s", member.guild.name
+                    )
+                    return
+            else:
+                channel = member.guild.system_channel
+                if channel is None or not self._can_send_welcome_card(channel, me):
+                    channel = next(
+                        (
+                            candidate
+                            for candidate in member.guild.text_channels
+                            if self._can_send_welcome_card(candidate, me)
+                        ),
+                        None,
+                    )
+            if channel is None:
+                logging.info("No channel available for a welcome card in %s", member.guild.name)
+                return
+            card = await generate_welcome_card(
+                member,
+                config,
+                guild_asset_directory(self.bot.app.settings.database_path, member.guild.id),
+            )
+            await channel.send(file=discord.File(card, filename="welcome.png"))
         except Exception:
-            logging.exception("Could not send welcome card for %s", member)
+            logging.exception("Could not create or send welcome card for %s", member)
+
+    @staticmethod
+    def _can_send_welcome_card(channel: discord.abc.GuildChannel, me: discord.Member) -> bool:
+        permissions = channel.permissions_for(me)
+        return permissions.send_messages and permissions.attach_files
 
     @commands.Cog.listener()
     async def on_message(self, message):

@@ -1,8 +1,15 @@
+import logging
 import random
 
 import discord
 from discord import app_commands
 from discord.ext import commands
+
+from services.welcome_card import (
+    WelcomeCardConfig,
+    generate_welcome_card,
+    guild_asset_directory,
+)
 
 
 class Basic(commands.Cog):
@@ -47,6 +54,58 @@ class Basic(commands.Cog):
             await interaction.response.send_message(
                 "(´；ω；`) El bot NO puede enviar DMs. Verifica tu privacidad en Discord."
             )
+
+    @app_commands.command(
+        name="welcome-card-test",
+        description="Envía una tarjeta de bienvenida de prueba a un canal",
+    )
+    @app_commands.guild_only()
+    @app_commands.default_permissions(administrator=True)
+    @app_commands.checks.has_permissions(administrator=True)
+    async def welcome_card_test(
+        self,
+        interaction: discord.Interaction,
+        canal: discord.TextChannel,
+    ) -> None:
+        guild = interaction.guild
+        bot_member = guild.me if guild is not None else None
+        if guild is None or bot_member is None:
+            await interaction.response.send_message(
+                "Este comando solo se puede usar dentro de un servidor.", ephemeral=True
+            )
+            return
+
+        permissions = canal.permissions_for(bot_member)
+        if not permissions.send_messages or not permissions.attach_files:
+            await interaction.response.send_message(
+                f"Necesito permisos para enviar mensajes y adjuntos en {canal.mention}.",
+                ephemeral=True,
+            )
+            return
+
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            raw_config = await self.bot.app.repositories.guilds.get_setting(
+                guild.id, "welcome_card_config"
+            )
+            config = WelcomeCardConfig.from_json(raw_config)
+            card = await generate_welcome_card(
+                interaction.user,
+                config,
+                guild_asset_directory(self.bot.app.settings.database_path, guild.id),
+            )
+            await canal.send(file=discord.File(card, filename="welcome-test.png"))
+        except Exception:
+            logging.exception("Could not send a welcome-card test in %s", guild.name)
+            await interaction.followup.send(
+                "No pude generar o enviar la tarjeta. Revisa los permisos del canal y los logs del bot.",
+                ephemeral=True,
+            )
+            return
+
+        await interaction.followup.send(
+            f"Tarjeta de prueba enviada a {canal.mention}.", ephemeral=True
+        )
 
     @app_commands.command(name="ayuda", description="Muestra la lista de comandos disponibles")
     async def ayuda(self, interaction: discord.Interaction):
