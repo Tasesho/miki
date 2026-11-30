@@ -2,7 +2,7 @@
 
 This document records releases of **Miki** and their changes.
 
-## [Welcome Card Dashboard] - 2026-11-30
+## [2.5.0] - Welcome Card Dashboard (2026-11-30)
 
 - **Dashboard**: Added a web editor served by the bot process on HTTP port `8090`; Docker runs it in the existing `miki-bot` container (´▽`)ノ
 - **Access control**: Added Discord OAuth sign-in and server-admin checks. Users can edit cards only in servers where Miki is installed.
@@ -10,13 +10,13 @@ This document records releases of **Miki** and their changes.
 - **Fonts and assets**: Added direct HTTPS asset imports and local uploads. Google Fonts families can be downloaded and uploaded as TTF or OTF files; CSS URLs and WOFF2 files are not accepted.
 - **Deployment**: Documented local-only access and public HTTPS hosting through a hostname and reverse proxy or Cloudflare Tunnel. OAuth sessions currently live in process memory, so the dashboard runs as a single instance. (｡•̀ᴗ-)✧
 
-## [Café de Miki rename] - 2026-10-15
+## [2.4.2] - Café de Miki rename (2026-10-15)
 
 - Renamed the event text from "Café Suelto" to "Café de Miki" and the command groups to `/coffe` and `/setup coffe`.
 - Removed "Pancito" and "Daigo" from the inventory display; it now shows a single Café de Miki count.
 - Kept rewards, timing, stored inventory, and existing environment and server setting keys unchanged.
 
-## [Worlds Schedule (temporary)] - 2026-10-15
+## [2.4.1] - Worlds Schedule (temporary) (2026-10-15)
 
 > [!IMPORTANT]
 > This release is scoped to League of Legends Worlds while the tournament runs.
@@ -29,7 +29,7 @@ This document records releases of **Miki** and their changes.
 - **Data source:** Reads the LoL Esports website schedule feed, with an optional `LOL_ESPORTS_API_KEY` override. This feed is undocumented and may change.
 - **Development and checks:** Added a Python venv setup, schedule and delivery tests, timezone data for Windows, and repository-wide Ruff formatting fixes so CI quality checks pass.
 
-## [Coffee Update] - 2026-09-27
+## [2.4.0] - Coffee Update (2026-09-27)
 - **Coffee Suelto**: Added automatic community coffee events with a one-hour minimum cooldown and configurable `1/N` probability rolls once per minute.
 - **Reactions**: Coffee messages now include Miki's `☕` reaction automatically; only the first user reaction with that emoji can win.
 - **Expiration**: Active coffee messages are deleted automatically after their configured duration.
