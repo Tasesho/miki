@@ -14,8 +14,6 @@ class Settings:
     environment: str
     discord_token: str
     database_path: str
-    postgres_database_url: str | None
-    internal_api_token: str
     command_prefix: str
     weather_api_key: str | None
     giphy_api_key: str | None
@@ -27,6 +25,11 @@ class Settings:
     coffe_event_duration_seconds: float
     coffe_event_min_wait_hours: float
     coffe_event_chance_denominator: int
+    dashboard_client_id: str | None
+    dashboard_client_secret: str | None
+    dashboard_redirect_uri: str | None
+    dashboard_host: str
+    dashboard_port: int
 
     @classmethod
     def from_env(cls, *, require_token: bool = False) -> Settings:
@@ -62,12 +65,20 @@ class Settings:
         if coffe_event_min_wait_hours <= 0 or coffe_event_chance_denominator <= 0:
             raise ValueError("Coffe event probability settings are invalid.")
 
+        dashboard_client_id = os.getenv("DASHBOARD_CLIENT_ID") or None
+        dashboard_client_secret = os.getenv("DASHBOARD_CLIENT_SECRET") or None
+        dashboard_redirect_uri = os.getenv("DASHBOARD_REDIRECT_URI") or None
+        dashboard_values = (dashboard_client_id, dashboard_client_secret, dashboard_redirect_uri)
+        if any(dashboard_values) and not all(dashboard_values):
+            raise ValueError(
+                "Set DASHBOARD_CLIENT_ID, DASHBOARD_CLIENT_SECRET, and "
+                "DASHBOARD_REDIRECT_URI together to enable the dashboard."
+            )
+
         return cls(
             environment=environment,
             discord_token=token,
             database_path=database_path,
-            postgres_database_url=os.getenv("POSTGRES_DATABASE_URL"),
-            internal_api_token=os.getenv("INTERNAL_API_TOKEN", "miki-local-development-token"),
             command_prefix=os.getenv("COMMAND_PREFIX", "!"),
             weather_api_key=os.getenv("WEATHER_API_KEY"),
             giphy_api_key=os.getenv("GIPHY_API_KEY"),
@@ -79,6 +90,11 @@ class Settings:
             coffe_event_duration_seconds=coffe_event_duration_seconds,
             coffe_event_min_wait_hours=coffe_event_min_wait_hours,
             coffe_event_chance_denominator=coffe_event_chance_denominator,
+            dashboard_client_id=dashboard_client_id,
+            dashboard_client_secret=dashboard_client_secret,
+            dashboard_redirect_uri=dashboard_redirect_uri,
+            dashboard_host=os.getenv("DASHBOARD_HOST", "127.0.0.1"),
+            dashboard_port=int(os.getenv("DASHBOARD_PORT", "8090")),
         )
 
 

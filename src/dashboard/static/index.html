@@ -1,32 +1,94 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Miki · Welcome Cards</title>
-    <link rel="stylesheet" href="/assets/styles.css">
+    <title>Miki · Tarjeta de bienvenida</title>
+    <link rel="stylesheet" href="/static/styles.css">
   </head>
   <body>
-    <main>
-      <header><p class="eyebrow">MIKI DASHBOARD</p><h1>Welcome cards</h1><p>Configure the card sent when a member joins.</p></header>
-      <section class="guild-picker"><label>Server ID <input id="guild-id" inputmode="numeric" placeholder="Discord server ID"></label><button id="load" type="button">Load settings</button></section>
-      <p id="status" role="status">Enter a server ID to begin.</p>
-      <div class="workspace">
-        <form id="settings-form">
-          <label class="switch"><input name="enabled" type="checkbox"><span>Enable welcome cards</span></label>
-          <label>Welcome channel ID <input name="channel_id" inputmode="numeric" placeholder="123456789012345678"></label>
-          <label>Title <input name="title" maxlength="200"></label>
-          <label>Message <textarea name="message" maxlength="200" rows="3"></textarea></label>
-          <label>Extra message (sent with the image) <textarea name="extra_message" maxlength="2000" rows="4" placeholder="Welcome to {server.name}, {user}! Visit {channel:reglas}."></textarea></label>
-          <label>Background image URL <input name="background_url" type="url" placeholder="https://…"></label>
-          <div class="colors"><label>Accent <input name="accent_color" type="color"></label><label>Text <input name="text_color" type="color"></label></div>
-          <label class="switch"><input name="show_avatar" type="checkbox"><span>Show avatar</span></label>
-          <label class="switch"><input name="show_member_count" type="checkbox"><span>Show member count</span></label>
-          <div class="actions"><button type="submit">Save welcome card</button><button id="send-test" type="button">Send test card</button></div>
-        </form>
-        <section class="preview-wrap"><p class="eyebrow">LIVE PREVIEW</p><article id="card" class="card"><div id="avatar" class="avatar">M</div><div><h2 id="preview-title"></h2><p id="preview-message"></p><small id="member-count">You are member #1,024</small></div></article></section>
-      </div>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">MIKI <span>WELCOME STUDIO</span></a>
+        <div id="account" class="account" hidden>
+          <span id="username"></span>
+          <button id="logout" class="button quiet" type="button">Salir</button>
+        </div>
+      </header>
+
+      <section id="login-view" class="login-card">
+        <p class="eyebrow">DISEÑA LA BIENVENIDA</p>
+        <h1>Una primera impresión<br><em>a tu estilo.</em></h1>
+        <p class="intro">Personaliza los colores, el mensaje, el fondo y la tipografía de la tarjeta que Miki envía cuando alguien se une.</p>
+        <a class="button primary" href="/login">Continuar con Discord</a>
+        <p class="fine-print">Solo pueden editar administradores de servidores donde Miki esté presente.</p>
+      </section>
+
+      <section id="editor-view" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow">WELCOME CARD</p><h1>Editor de tarjeta</h1></div>
+          <label class="guild-picker">Servidor<select id="guild-select"></select></label>
+        </div>
+
+        <div class="workspace">
+          <section class="panel editor-panel">
+            <div class="section-heading"><span class="step">01</span><div><h2>Contenido</h2><p>Personaliza los textos de la tarjeta.</p></div></div>
+            <label class="toggle"><input id="enabled" type="checkbox"><span>Enviar tarjeta al entrar un miembro</span></label>
+            <label>Etiqueta superior<input id="tag" maxlength="200" type="text"></label>
+            <label>Mensaje principal<input id="title" maxlength="200" type="text"></label>
+            <label>Subtexto<input id="subtitle" maxlength="200" type="text"></label>
+            <p class="hint">Variables: <code>{user}</code>, <code>{server}</code>, <code>{member_count}</code> y <code>{member_count:04d}</code>.</p>
+
+            <div class="section-heading spaced"><span class="step">04</span><div><h2>Canal de bienvenida</h2><p>Elige dónde se enviarán las tarjetas automáticas.</p></div></div>
+            <label>Canal designado<select id="channel_id"></select></label>
+            <p class="hint">Si no eliges un canal, Miki usará el canal del sistema o el primer canal donde pueda adjuntar archivos.</p>
+
+            <div class="section-heading spaced"><span class="step">02</span><div><h2>Colores</h2><p>Elige los colores de texto y acento.</p></div></div>
+            <div class="color-grid">
+              <label>Acento<input id="accent_color" type="color"></label>
+              <label>Texto<input id="text_color" type="color"></label>
+              <label>Texto secundario<input id="muted_color" type="color"></label>
+              <label>Fondo base<input id="background_color" type="color"></label>
+            </div>
+
+            <div class="section-heading spaced"><span class="step">03</span><div><h2>Fondo y tipografía</h2><p>Sube un archivo o importa un enlace directo.</p></div></div>
+            <div class="asset-card">
+              <div class="asset-title"><strong>Imagen de fondo</strong><span id="background-status" class="asset-status">Fondo generado</span></div>
+              <input id="background-file" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="url-row"><input id="background-url" type="url" placeholder="https://…/background.png"><button class="button small" data-asset="background" type="button">Importar URL</button></div>
+              <button class="text-button" data-remove="background" type="button">Usar color de fondo</button>
+            </div>
+            <div class="asset-card">
+              <div class="asset-title"><strong>Fuente</strong><span id="font-status" class="asset-status">Fuente predeterminada</span></div>
+              <input id="font-file" type="file" accept=".ttf,.otf,font/ttf,font/otf">
+              <div class="url-row"><input id="font-url" type="url" placeholder="https://…/font.ttf"><button class="button small" data-asset="font" type="button">Importar URL</button></div>
+              <button class="text-button" data-remove="font" type="button">Usar fuente predeterminada</button>
+              <p class="hint">Usa enlaces directos a archivos TTF u OTF. Las páginas CSS de Google Fonts no son archivos de fuente.</p>
+            </div>
+
+            <div class="actions">
+              <button id="save" class="button primary" type="button">Guardar cambios</button>
+              <button id="preview" class="button secondary" type="button">Actualizar vista previa</button>
+            </div>
+            <p id="status" class="status" role="status"></p>
+          </section>
+
+          <aside class="preview-column">
+            <section class="preview-panel">
+              <div class="preview-title"><div><p class="eyebrow">VISTA PREVIA</p><h2>Así se verá</h2></div><span class="live-dot">LIVE</span></div>
+              <div class="preview-frame"><img id="preview-image" alt="Vista previa de la tarjeta de bienvenida"></div>
+              <p class="hint">La vista previa usa tu nombre y el avatar de Miki.</p>
+            </section>
+            <section class="panel test-panel">
+              <div class="section-heading"><span class="step">05</span><div><h2>Prueba en Discord</h2><p>Envía la tarjeta a un canal del servidor.</p></div></div>
+              <label>Canal<select id="channel-select"></select></label>
+              <button id="send-test" class="button secondary full" type="button">Enviar tarjeta de prueba</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <footer>MIKI · TARJETAS DE BIENVENIDA</footer>
     </main>
-    <script src="/assets/app.js?v=4"></script>
+    <script src="/static/app.js" defer></script>
   </body>
 </html>

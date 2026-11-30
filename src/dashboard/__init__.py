@@ -1,1 +1,1 @@
-"""Miki's standalone web dashboard."""
+"""Discord OAuth dashboard for configuring welcome cards."""
