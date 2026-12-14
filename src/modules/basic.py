@@ -40,6 +40,49 @@ class Basic(commands.Cog):
     async def say(self, interaction: discord.Interaction, mensaje: str):
         await interaction.response.send_message(mensaje)
 
+    @app_commands.command(
+        name="tutorial_ia",
+        description="Explica cómo conversar con la IA de Miki",
+    )
+    async def tutorial_ia(self, interaction: discord.Interaction) -> None:
+        embed = discord.Embed(
+            title="Tutorial de IA de Miki",
+            description=(
+                "Menciona a Miki en un mensaje para empezar. No responde a mensajes "
+                "normales si no la mencionas. Por ejemplo: `@Miki hola, ¿cómo estás?`"
+            ),
+            color=discord.Color.from_rgb(143, 110, 214),
+        )
+        embed.add_field(
+            name="Límites de uso",
+            value=(
+                "Hay un límite compartido de **15 solicitudes por minuto** y un "
+                "presupuesto mensual predeterminado de **14.900 solicitudes**. "
+                "Al llegar al **90% de fatiga**, Miki deja de consultar Gemini hasta "
+                "el próximo mes."
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="Memoria corta",
+            value=(
+                "Miki solo conserva los **últimos cuatro mensajes individuales** de "
+                "cada usuario. Olvida rápido: no recuerda conversaciones de ayer y "
+                "su memoria se borra cuando se reinicia el bot."
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="Horario",
+            value=(
+                "Duerme de **06:00 a 15:00** según la zona horaria configurada. "
+                "Durante ese horario responde con su mensaje de sueño y no usa la API."
+            ),
+            inline=False,
+        )
+        embed.set_footer(text="¡Hablemos un ratito! (｡•̀ᴗ-)✧")
+        await interaction.response.send_message(embed=embed, ephemeral=True)
+
     @app_commands.command(name="testdm", description="Prueba si el bot puede enviar DMs")
     async def testdm(self, interaction: discord.Interaction):
         try:
@@ -165,7 +208,10 @@ class Basic(commands.Cog):
 
         embed.add_field(
             name="[TOOLS] (´▽`)ノ Herramientas Generales",
-            value="**/say**, **/presentarse**, **/talk**, **/testdm**, **/ayuda**\n_ _",
+            value=(
+                "**/say**, **/presentarse**, **/talk**, **/testdm**, **/ayuda**\n"
+                "**/tutorial_ia** - Aprende a conversar con Miki\n_ _"
+            ),
             inline=False,
         )
 

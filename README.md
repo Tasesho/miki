@@ -2,7 +2,7 @@
 
 Miki is a Python Discord bot built with `discord.py`, SQLite, and Docker. The project uses modular Cogs, a shared service layer, repositories for data access, and environment-based configuration for development, staging, and production.
 
-Current release: **Worlds Schedule (temporary)**
+Current milestone: **3.0.0 Miki AI chat**
 
 > [!IMPORTANT]
 > The Worlds schedule feature is temporary for the current tournament. After Worlds,
@@ -14,6 +14,7 @@ Current release: **Worlds Schedule (temporary)**
 - Python 3.11+
 - Docker and Docker Compose for container deployment
 - A Discord bot token
+- A Google AI Studio API key for Gemini chat
 
 ## Configuration
 
@@ -38,7 +39,67 @@ COFFEE_EVENT_MIN_WAIT_HOURS=1
 COFFEE_EVENT_CHANCE_DENOMINATOR=5
 WEATHER_API_KEY=
 GIPHY_API_KEY=
+GEMINI_API_KEY=your_google_ai_studio_api_key
+GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MONTHLY_LIMIT=14900
+GEMINI_RPM_LIMIT=15
+MIKI_SLEEP_START_HOUR=6
+MIKI_WAKE_HOUR=15
+MIKI_TIMEZONE=America/Santiago
 ```
+
+Mention Miki in a server channel to start an AI conversation. She answers with a
+Discord embed and keeps a four-message in-memory window per user. Gemini usage is
+counted in SQLite; Miki sleeps from 06:00 to 15:00 in the configured timezone and
+stops calling the API at 90% monthly fatigue. `GEMINI_API_KEY` is obtained from
+Google AI Studio and is required to enable the AI module.
+
+### Miki AI chat (3.0.0)
+
+The AI module is loaded with the other Discord modules. It ignores ordinary
+messages and responds only when a user mentions Miki in a server channel. Enable
+the **Message Content Intent** in the Discord Developer Portal and grant Miki
+permission to view the channel, send messages, and embed links.
+
+Run `/tutorial_ia` in Discord for an ephemeral quick guide to starting a chat,
+the request and monthly limits, Miki's short memory, and her sleep schedule. The
+command is also listed in `/ayuda`.
+
+Example prompts:
+
+```text
+@Miki hi, how are you?
+@Miki recommend an anime
+@Miki what did I just ask you?
+```
+
+Miki uses Gemini 2.5 Flash with a per-user rolling window of four individual
+messages. The window is volatile and is cleared on restart. Her system prompt
+supports casual conversation, technology, games, anime, music, studies, and daily
+life. It disallows erotic roleplay, romance, partner simulation, emotional
+dependency, long roleplay, and D&D campaigns. Detected romantic advances and long
+roleplay requests receive the predefined responses from `MIKIV2.md`. Generated
+responses are filtered to remove traditional Unicode emoji and use kaomojis.
+
+Usage is shared across the bot instance and persisted in SQLite at
+`DATABASE_PATH`. The request limit is 15 per rolling minute. Monthly usage resets
+when the bot first checks the counter in a new month. Fatigue phases are Fresh
+(0–39%), Tired (40–69%), Critical (70–89%), and Coma (90–100%). At 90%, Miki
+stops making Gemini requests until the next month. During the configured sleep
+window, mentions receive the sleep message without an API request. At the wake
+hour, she announces that she is awake in the last AI channel used since startup.
+
+For Discord user ID `426917044223475713`, Miki addresses the user as **Padre** and
+uses family-style, explicitly non-romantic context. This personalization is
+specific to that ID; other users saying “daughter” do not receive the creator
+relationship.
+
+To test the integration, mention Miki with a casual question, follow up with a
+question that depends on the previous message, then try a romantic advance and a
+long D&D campaign request. Test the sleep behavior during the configured sleep
+hours. The fatigue counter and phase appear in each response embed. Functional
+and load testing are still required before this development milestone is treated
+as stable.
 
 `MIKI_ENV` supports `development`, `staging`, and `production`. The same codebase is used for all environments.
 

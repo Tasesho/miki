@@ -4,15 +4,15 @@
 
 |Campo|Valor|
 |---|---|
-|Proyecto|Miki Discord Bot|
-|Versión|2.0|
-|Lenguaje|Python 3.11+|
+|Project|Miki Discord Bot|
+|Version|3.0.0 (AI chat milestone)|
+|Language|Python 3.11+|
 |Framework|discord.py 2.x|
-|Base de Datos|SQLite + aiosqlite|
-|Arquitectura|Modular mediante Cogs Dinámicos|
-|Despliegue|Docker Compose|
-|Documento|GDD + TDD|
-|Estado|Diseño Pre-Implementación|
+|Database|SQLite + aiosqlite|
+|Architecture|Modular dynamic Cogs|
+|Deployment|Docker Compose|
+|Document|GDD + TDD|
+|Status|Implementation in progress; AI chat implemented|
 
 ---
 
@@ -55,6 +55,17 @@ Cada limitación técnica posee una justificación narrativa integrada al person
 ---
 
 # 2. ARQUITECTURA DE INTEGRACIÓN DE IA
+
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
+
+The implementation responds only to messages that mention Miki and uses Google AI Studio's Gemini 2.5 Flash API. It keeps four recent individual messages per user in process memory, applies a 15-requests-per-minute limiter, and persists monthly usage in SQLite with a 14,900-request default budget. At 90% fatigue, API calls stop until the next month. Every response is delivered in an embed with a ten-block fatigue bar and the current phase.
+
+Miki sleeps from 06:00 (inclusive) to 15:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 15:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
+
+The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. User `426917044223475713` receives a `Padre` form of address and explicitly familial, non-romantic creator context; this personalization does not apply to any other user.
+
+Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
+
 
 ---
 
@@ -302,6 +313,8 @@ Regla absoluta:
 
 # 3. MECÁNICA DE FATIGA MENTAL
 
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
+
 ---
 
 ## Objetivo
@@ -377,6 +390,8 @@ No se realizan llamadas API.
 ---
 
 # 4. CICLO DEL SUEÑO
+
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
 
 ---
 
@@ -903,55 +918,33 @@ Construir fundaciones persistentes.
 
 ---
 
-# FASE 2 — TAREAS PROGRAMADAS Y EVENTOS
+# PHASE 2 — SCHEDULED TASKS AND EVENTS
 
-Objetivo:
+**Objective:** Implement scheduled automation and event handling.
 
-Implementar automatizaciones.
-
-### Tareas
-
--  Café Suelto.
-    
--  Locks de concurrencia.
-    
--  Ciclo del sueño.
-    
--  Evento despertar.
-    
--  Scheduler mensual.
-    
--  Placeholder.
-    
--  Placeholder.
-    
+- [ ] Coffee event.
+- [ ] Event concurrency locks.
+- [x] AI sleep cycle (implemented in the 3.0.0 Miki AI chat milestone).
+- [x] AI wake announcement (implemented in the 3.0.0 Miki AI chat milestone).
+- [ ] Monthly season scheduler.
 
 ---
 
-# FASE 3 — IA Y SEGURIDAD
+# PHASE 3 — AI AND SAFETY
 
-Objetivo:
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
 
-Conectar Gemini de forma segura.
+- [x] Gemini client using Google AI Studio and Gemini 2.5 Flash.
+- [x] Rolling rate limiter and configurable request limits.
+- [x] System prompt and Miki personality.
+- [x] Four-message per-user in-memory context window.
+- [x] Romantic-boundary response.
+- [x] Long-roleplay and D&D campaign response.
+- [x] Mental-fatigue embed, monthly SQLite counter, and 90% cutoff.
+- [x] Sleep and wake behavior for AI interactions.
+- [x] Creator-specific familial address for Discord user `426917044223475713`.
 
-### Tareas
-
--  Cliente Gemini.
-    
--  Rate limiting.
-    
--  Prompt System.
-    
--  Ventana memoria.
-    
--  Restricciones romance.
-    
--  Restricciones roleplay.
-    
--  Embed de fatiga.
-    
--  Placeholder.
-    
+Implementation is complete; functional/load validation and review are still required before this milestone is treated as stable.
 
 ---
 
@@ -1027,21 +1020,23 @@ La arquitectura debe permitir agregar:
 
 ---
 
-**Fin del Documento — Miki v2.0**# Miki v2.0 — Game Design Document (GDD) & Technical Design Document (TDD)
+**End of document — Miki 3.0.0 AI chat milestone**
+
+# Miki v2.0 — GDD & TDD (3.0.0 Miki AI chat milestone)
 
 ## Estado del Documento
 
 |Campo|Valor|
 |---|---|
-|Proyecto|Miki Discord Bot|
-|Versión|2.0|
-|Lenguaje|Python 3.11+|
+|Project|Miki Discord Bot|
+|Version|3.0.0 (AI chat milestone)|
+|Language|Python 3.11+|
 |Framework|discord.py 2.x|
-|Base de Datos|SQLite + aiosqlite|
-|Arquitectura|Modular mediante Cogs Dinámicos|
-|Despliegue|Docker Compose|
-|Documento|GDD + TDD|
-|Estado|Diseño Pre-Implementación|
+|Database|SQLite + aiosqlite|
+|Architecture|Modular dynamic Cogs|
+|Deployment|Docker Compose|
+|Document|GDD + TDD|
+|Status|Implementation in progress; AI chat implemented|
 
 ---
 
@@ -1084,6 +1079,17 @@ Cada limitación técnica posee una justificación narrativa integrada al person
 ---
 
 # 2. ARQUITECTURA DE INTEGRACIÓN DE IA
+
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
+
+The implementation responds only to messages that mention Miki and uses Google AI Studio's Gemini 2.5 Flash API. It keeps four recent individual messages per user in process memory, applies a 15-requests-per-minute limiter, and persists monthly usage in SQLite with a 14,900-request default budget. At 90% fatigue, API calls stop until the next month. Every response is delivered in an embed with a ten-block fatigue bar and the current phase.
+
+Miki sleeps from 06:00 (inclusive) to 15:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 15:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
+
+The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. User `426917044223475713` receives a `Padre` form of address and explicitly familial, non-romantic creator context; this personalization does not apply to any other user.
+
+Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
+
 
 ---
 
@@ -1331,6 +1337,8 @@ Regla absoluta:
 
 # 3. MECÁNICA DE FATIGA MENTAL
 
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
+
 ---
 
 ## Objetivo
@@ -1406,6 +1414,8 @@ No se realizan llamadas API.
 ---
 
 # 4. CICLO DEL SUEÑO
+
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
 
 ---
 
@@ -1932,55 +1942,33 @@ Construir fundaciones persistentes.
 
 ---
 
-# FASE 2 — TAREAS PROGRAMADAS Y EVENTOS
+# PHASE 2 — SCHEDULED TASKS AND EVENTS
 
-Objetivo:
+**Objective:** Implement scheduled automation and event handling.
 
-Implementar automatizaciones.
-
-### Tareas
-
--  Café Suelto.
-    
--  Locks de concurrencia.
-    
--  Ciclo del sueño.
-    
--  Evento despertar.
-    
--  Scheduler mensual.
-    
--  Placeholder.
-    
--  Placeholder.
-    
+- [ ] Coffee event.
+- [ ] Event concurrency locks.
+- [x] AI sleep cycle (implemented in the 3.0.0 Miki AI chat milestone).
+- [x] AI wake announcement (implemented in the 3.0.0 Miki AI chat milestone).
+- [ ] Monthly season scheduler.
 
 ---
 
-# FASE 3 — IA Y SEGURIDAD
+# PHASE 3 — AI AND SAFETY
 
-Objetivo:
+**Implementation status: Completed for the 3.0.0 Miki AI chat milestone.**
 
-Conectar Gemini de forma segura.
+- [x] Gemini client using Google AI Studio and Gemini 2.5 Flash.
+- [x] Rolling rate limiter and configurable request limits.
+- [x] System prompt and Miki personality.
+- [x] Four-message per-user in-memory context window.
+- [x] Romantic-boundary response.
+- [x] Long-roleplay and D&D campaign response.
+- [x] Mental-fatigue embed, monthly SQLite counter, and 90% cutoff.
+- [x] Sleep and wake behavior for AI interactions.
+- [x] Creator-specific familial address for Discord user `426917044223475713`.
 
-### Tareas
-
--  Cliente Gemini.
-    
--  Rate limiting.
-    
--  Prompt System.
-    
--  Ventana memoria.
-    
--  Restricciones romance.
-    
--  Restricciones roleplay.
-    
--  Embed de fatiga.
-    
--  Placeholder.
-    
+Implementation is complete; functional/load validation and review are still required before this milestone is treated as stable.
 
 ---
 
@@ -2056,4 +2044,4 @@ La arquitectura debe permitir agregar:
 
 ---
 
-**Fin del Documento — Miki v2.0**
+**End of document — Miki 3.0.0 AI chat milestone**

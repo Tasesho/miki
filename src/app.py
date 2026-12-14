@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from config import Settings
 from database.connection import Database
 from database.migrator import MigrationRunner
+from repositories.bot_status_repository import BotStatusRepository
 from repositories.guild_repository import GuildRepository
 from repositories.inventory_repository import InventoryRepository
 from repositories.profile_repository import ProfileRepository
@@ -13,6 +14,7 @@ from repositories.social_link_repository import SocialLinkRepository
 from repositories.user_repository import UserRepository
 from services.activity_service import ActivityService
 from services.external_clients import GifClient, WeatherClient
+from services.gemini_chat_service import GeminiChatService
 from services.guild_module_service import GuildModuleService
 from services.guild_settings import GuildSettingsService
 from services.inventory_service import InventoryService
@@ -27,6 +29,7 @@ from setup.ui import ChannelSetupView
 
 @dataclass
 class Repositories:
+    bot_status: BotStatusRepository
     guilds: GuildRepository
     inventory: InventoryRepository
     profiles: ProfileRepository
@@ -37,6 +40,7 @@ class Repositories:
 
 @dataclass
 class Services:
+    gemini_chat: GeminiChatService | None
     activity: ActivityService
     guild_modules: GuildModuleService
     guild_settings: GuildSettingsService
@@ -57,6 +61,9 @@ class Application:
         self.database = Database(settings.database_path)
         self.migrations = MigrationRunner(self.database)
         self.repositories = Repositories(
+            bot_status=BotStatusRepository(
+                self.database, monthly_limit=settings.gemini_monthly_limit
+            ),
             guilds=GuildRepository(self.database),
             inventory=InventoryRepository(self.database),
             profiles=ProfileRepository(self.database),
@@ -83,6 +90,20 @@ class Application:
         )
 
         self.services = Services(
+            gemini_chat=(
+                GeminiChatService(
+                    api_key=settings.gemini_api_key,
+                    model=settings.gemini_model,
+                    repository=self.repositories.bot_status,
+                    monthly_limit=settings.gemini_monthly_limit,
+                    rpm_limit=settings.gemini_rpm_limit,
+                    timezone=settings.miki_timezone,
+                    sleep_start_hour=settings.miki_sleep_start_hour,
+                    wake_hour=settings.miki_wake_hour,
+                )
+                if settings.gemini_api_key
+                else None
+            ),
             activity=ActivityService(self.repositories.users, guild_settings),
             guild_modules=GuildModuleService(self.repositories.guilds),
             guild_settings=guild_settings,
