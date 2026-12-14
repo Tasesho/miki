@@ -17,6 +17,13 @@ class Settings:
     command_prefix: str
     weather_api_key: str | None
     giphy_api_key: str | None
+    gemini_api_key: str | None
+    gemini_model: str
+    gemini_monthly_limit: int
+    gemini_rpm_limit: int
+    miki_sleep_start_hour: int
+    miki_wake_hour: int
+    miki_timezone: str
     log_level: str
     social_link_base_xp: int
     social_link_reaction_xp: int
@@ -75,6 +82,15 @@ class Settings:
                 "DASHBOARD_REDIRECT_URI together to enable the dashboard."
             )
 
+        gemini_monthly_limit = int(os.getenv("GEMINI_MONTHLY_LIMIT", "14900"))
+        gemini_rpm_limit = int(os.getenv("GEMINI_RPM_LIMIT", "15"))
+        sleep_start_hour = int(os.getenv("MIKI_SLEEP_START_HOUR", "6"))
+        wake_hour = int(os.getenv("MIKI_WAKE_HOUR", "15"))
+        if gemini_monthly_limit <= 0 or gemini_rpm_limit <= 0:
+            raise ValueError("Gemini request limits must be positive integers.")
+        if not 0 <= sleep_start_hour <= 23 or not 0 <= wake_hour <= 23:
+            raise ValueError("Miki sleep and wake hours must be between 0 and 23.")
+
         return cls(
             environment=environment,
             discord_token=token,
@@ -82,6 +98,13 @@ class Settings:
             command_prefix=os.getenv("COMMAND_PREFIX", "!"),
             weather_api_key=os.getenv("WEATHER_API_KEY"),
             giphy_api_key=os.getenv("GIPHY_API_KEY"),
+            gemini_api_key=os.getenv("GEMINI_API_KEY") or None,
+            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            gemini_monthly_limit=gemini_monthly_limit,
+            gemini_rpm_limit=gemini_rpm_limit,
+            miki_sleep_start_hour=sleep_start_hour,
+            miki_wake_hour=wake_hour,
+            miki_timezone=os.getenv("MIKI_TIMEZONE", "America/Santiago"),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
             social_link_base_xp=social_link_base_xp,
             social_link_reaction_xp=social_link_reaction_xp,
