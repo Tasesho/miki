@@ -13,6 +13,7 @@ This document records releases of **Miki** and their changes.
 - **Personality and boundaries:** Added Miki's system prompt, kaomoji-only output filtering, and predefined responses for detected romantic advances and long roleplay requests.
 - **Creator personalization:** User `426917044223475713` is addressed as "Padre" and receives family-style, explicitly non-romantic context. This rule does not apply to other users.
 - **Database and configuration:** Added SQLite migration `005_ai_chat.sql`, Gemini and sleep settings, `.env.example` entries, and usage documentation.
+- **AI tutorial:** Added the `/tutorial_ia` slash command with mention instructions, request limits, fatigue cutoff, short-memory behavior, and sleep hours; also listed it in `/ayuda`.
 - **Validation status:** The bot was started and connected to Discord during development. Automated functional and load validation remain part of the pre-release review required by the project workflow.
 
 ## [2.5.0] - Welcome Card Dashboard (2026-11-30)

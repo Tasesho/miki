@@ -61,6 +61,10 @@ messages and responds only when a user mentions Miki in a server channel. Enable
 the **Message Content Intent** in the Discord Developer Portal and grant Miki
 permission to view the channel, send messages, and embed links.
 
+Run `/tutorial_ia` in Discord for an ephemeral quick guide to starting a chat,
+the request and monthly limits, Miki's short memory, and her sleep schedule. The
+command is also listed in `/ayuda`.
+
 Example prompts:
 
 ```text
