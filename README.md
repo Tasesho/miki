@@ -2,7 +2,7 @@
 
 Miki is a Python Discord bot built with `discord.py`, SQLite, and Docker. The project uses modular Cogs, a shared service layer, repositories for data access, and environment-based configuration for development, staging, and production.
 
-Current milestone: **3.0.0 Miki AI chat**
+Current milestone: **2.4.0 CI/CD**
 
 > [!IMPORTANT]
 > The Worlds schedule feature is temporary for the current tournament. After Worlds,

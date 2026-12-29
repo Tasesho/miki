@@ -43,7 +43,8 @@ This document records releases of **Miki** and their changes.
 - **Data source:** Reads the LoL Esports website schedule feed, with an optional `LOL_ESPORTS_API_KEY` override. This feed is undocumented and may change.
 - **Development and checks:** Added a Python venv setup, schedule and delivery tests, timezone data for Windows, and repository-wide Ruff formatting fixes so CI quality checks pass.
 
-## [2.4.0] - Coffee Update (2026-09-27)
+## [2.4.0] - Coffee Update and CI/CD (2026-09-27)
+- **CI/CD**: Added GitHub Actions checks, GHCR image publishing, and automatic deployment to the homelab through a self-hosted runner.
 - **Coffee Suelto**: Added automatic community coffee events with a one-hour minimum cooldown and configurable `1/N` probability rolls once per minute.
 - **Reactions**: Coffee messages now include Miki's `☕` reaction automatically; only the first user reaction with that emoji can win.
 - **Expiration**: Active coffee messages are deleted automatically after their configured duration.
