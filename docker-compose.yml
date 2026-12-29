@@ -1,6 +1,7 @@
 services:
   miki-bot:
     build: .
+    image: ghcr.io/tasesho/miki:latest
     container_name: miki_bot
     restart: unless-stopped
     env_file:
