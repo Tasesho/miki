@@ -2,7 +2,7 @@
 
 Miki is a Python Discord bot built with `discord.py`, SQLite, and Docker. The project uses modular Cogs, a shared service layer, repositories for data access, and environment-based configuration for development, staging, and production.
 
-Current milestone: **3.0.0 Miki AI chat**
+Current milestone: **2.4.0 CI/CD**
 
 > [!IMPORTANT]
 > The Worlds schedule feature is temporary for the current tournament. After Worlds,
@@ -43,14 +43,14 @@ GEMINI_API_KEY=your_google_ai_studio_api_key
 GEMINI_MODEL=gemini-2.5-flash
 GEMINI_MONTHLY_LIMIT=14900
 GEMINI_RPM_LIMIT=15
-MIKI_SLEEP_START_HOUR=6
-MIKI_WAKE_HOUR=15
+MIKI_SLEEP_START_HOUR=4
+MIKI_WAKE_HOUR=10
 MIKI_TIMEZONE=America/Santiago
 ```
 
 Mention Miki in a server channel to start an AI conversation. She answers with a
 Discord embed and keeps a four-message in-memory window per user. Gemini usage is
-counted in SQLite; Miki sleeps from 06:00 to 15:00 in the configured timezone and
+counted in SQLite; Miki sleeps from 04:00 to 10:00 in the configured timezone and
 stops calling the API at 90% monthly fatigue. `GEMINI_API_KEY` is obtained from
 Google AI Studio and is required to enable the AI module.
 
@@ -89,10 +89,9 @@ stops making Gemini requests until the next month. During the configured sleep
 window, mentions receive the sleep message without an API request. At the wake
 hour, she announces that she is awake in the last AI channel used since startup.
 
-For Discord user ID `426917044223475713`, Miki addresses the user as **Padre** and
-uses family-style, explicitly non-romantic context. This personalization is
-specific to that ID; other users saying “daughter” do not receive the creator
-relationship.
+Miki does not reveal her creator's Discord user ID during ordinary conversation.
+If someone explicitly asks who created or programmed her, she responds with the
+configured creator ID `426917044223475713`.
 
 To test the integration, mention Miki with a casual question, follow up with a
 question that depends on the previous message, then try a romantic advance and a
