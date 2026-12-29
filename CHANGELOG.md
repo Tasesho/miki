@@ -9,9 +9,9 @@ This document records releases of **Miki** and their changes.
 - **Conversation memory:** Added a rolling, in-memory window of four messages per user. Memory is not shared between users and is cleared when the bot restarts.
 - **Usage controls:** Added a persisted SQLite monthly request counter, a 15 requests-per-minute rolling limiter, monthly rollover, and a 90% fatigue cutoff that disables Gemini requests until the next month.
 - **Mental fatigue embeds:** Added ten-block fatigue bars, usage totals, and Fresh, Tired, Critical, and Coma phases. Responses become shorter as fatigue rises.
-- **Sleep cycle:** AI mentions between 06:00 and 15:00 in `MIKI_TIMEZONE` receive Miki's sleep response without an API call. At 15:00, Miki announces that she is awake in the last channel used for an AI conversation during the current process.
+- **Sleep cycle:** AI mentions between 04:00 and 10:00 in `MIKI_TIMEZONE` receive Miki's sleep response without an API call. At 10:00, Miki announces that she is awake in the last channel used for an AI conversation during the current process.
 - **Personality and boundaries:** Added Miki's system prompt, kaomoji-only output filtering, and predefined responses for detected romantic advances and long roleplay requests.
-- **Creator personalization:** User `426917044223475713` is addressed as "Padre" and receives family-style, explicitly non-romantic context. This rule does not apply to other users.
+- **Creator ID privacy:** Miki does not volunteer the creator's Discord ID. When explicitly asked who created or programmed her, she returns the configured ID `426917044223475713`.
 - **Database and configuration:** Added SQLite migration `005_ai_chat.sql`, Gemini and sleep settings, `.env.example` entries, and usage documentation.
 - **AI tutorial:** Added the `/tutorial_ia` slash command with mention instructions, request limits, fatigue cutoff, short-memory behavior, and sleep hours; also listed it in `/ayuda`.
 - **Validation status:** The bot was started and connected to Discord during development. Automated functional and load validation remain part of the pre-release review required by the project workflow.

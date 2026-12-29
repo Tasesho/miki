@@ -60,9 +60,9 @@ Cada limitación técnica posee una justificación narrativa integrada al person
 
 The implementation responds only to messages that mention Miki and uses Google AI Studio's Gemini 2.5 Flash API. It keeps four recent individual messages per user in process memory, applies a 15-requests-per-minute limiter, and persists monthly usage in SQLite with a 14,900-request default budget. At 90% fatigue, API calls stop until the next month. Every response is delivered in an embed with a ten-block fatigue bar and the current phase.
 
-Miki sleeps from 06:00 (inclusive) to 15:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 15:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
+Miki sleeps from 04:00 (inclusive) to 10:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 10:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
 
-The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. User `426917044223475713` receives a `Padre` form of address and explicitly familial, non-romantic creator context; this personalization does not apply to any other user.
+The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. Miki reveals creator ID `426917044223475713` only when explicitly asked who created or programmed her.
 
 Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
 
@@ -405,8 +405,8 @@ Miki es nocturna.
 
 |Estado|Hora|
 |---|---|
-|Dormida|06:00|
-|Despierta|15:00|
+|Dormida|04:00|
+|Despierta|10:00|
 
 ---
 
@@ -455,7 +455,7 @@ tasks.loop()
 A las:
 
 ```text
-15:00
+10:00
 ```
 
 Miki envía:
@@ -942,7 +942,7 @@ Construir fundaciones persistentes.
 - [x] Long-roleplay and D&D campaign response.
 - [x] Mental-fatigue embed, monthly SQLite counter, and 90% cutoff.
 - [x] Sleep and wake behavior for AI interactions.
-- [x] Creator-specific familial address for Discord user `426917044223475713`.
+- [x] Creator ID is returned only in response to an explicit question about who created or programmed Miki.
 
 Implementation is complete; functional/load validation and review are still required before this milestone is treated as stable.
 
@@ -1084,9 +1084,9 @@ Cada limitación técnica posee una justificación narrativa integrada al person
 
 The implementation responds only to messages that mention Miki and uses Google AI Studio's Gemini 2.5 Flash API. It keeps four recent individual messages per user in process memory, applies a 15-requests-per-minute limiter, and persists monthly usage in SQLite with a 14,900-request default budget. At 90% fatigue, API calls stop until the next month. Every response is delivered in an embed with a ten-block fatigue bar and the current phase.
 
-Miki sleeps from 06:00 (inclusive) to 15:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 15:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
+Miki sleeps from 04:00 (inclusive) to 10:00 (exclusive) in `MIKI_TIMEZONE` (default `America/Santiago`). Sleep mentions do not call Gemini. At 10:00, a background task posts the wake message in the most recently used AI channel, if one has been used since this process started. The channel and four-message conversation memory are not persisted.
 
-The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. User `426917044223475713` receives a `Padre` form of address and explicitly familial, non-romantic creator context; this personalization does not apply to any other user.
+The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. Miki reveals creator ID `426917044223475713` only when explicitly asked who created or programmed her.
 
 Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
 
@@ -1429,8 +1429,8 @@ Miki es nocturna.
 
 |Estado|Hora|
 |---|---|
-|Dormida|06:00|
-|Despierta|15:00|
+|Dormida|04:00|
+|Despierta|10:00|
 
 ---
 
@@ -1479,7 +1479,7 @@ tasks.loop()
 A las:
 
 ```text
-15:00
+10:00
 ```
 
 Miki envía:
@@ -1966,7 +1966,7 @@ Construir fundaciones persistentes.
 - [x] Long-roleplay and D&D campaign response.
 - [x] Mental-fatigue embed, monthly SQLite counter, and 90% cutoff.
 - [x] Sleep and wake behavior for AI interactions.
-- [x] Creator-specific familial address for Discord user `426917044223475713`.
+- [x] Creator ID is returned only in response to an explicit question about who created or programmed Miki.
 
 Implementation is complete; functional/load validation and review are still required before this milestone is treated as stable.
 
