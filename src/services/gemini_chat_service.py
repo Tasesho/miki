@@ -110,7 +110,9 @@ class GeminiChatService:
                 "quién te programó",
             )
         )
-        return f"Mi creador es el usuario de Discord con ID {CREATOR_USER_ID}." if asks_who else None
+        return (
+            f"Mi creador es el usuario de Discord con ID {CREATOR_USER_ID}." if asks_who else None
+        )
 
     def is_sleeping(self, now: datetime | None = None) -> bool:
         hour = (now or self.local_now()).hour
