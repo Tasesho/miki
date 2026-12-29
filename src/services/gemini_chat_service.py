@@ -88,6 +88,13 @@ class GeminiChatService:
 
     @staticmethod
     def _system_prompt_for(user_id: int) -> str:
+        if user_id == CREATOR_USER_ID:
+            return (
+                f"{SYSTEM_PROMPT}\n\n"
+                "El usuario con quien hablas es quien te creó. No lo llames padre ni papá, "
+                "ni uses esos términos como apelativos. Trátalo como a cualquier otro usuario "
+                "y no menciones esta relación espontáneamente."
+            )
         return SYSTEM_PROMPT
 
     @staticmethod

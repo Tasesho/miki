@@ -61,5 +61,6 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
           cd "$DEPLOY_PATH"
+          git pull --ff-only origin main
           docker compose pull miki-bot
           docker compose up -d --no-build miki-bot
