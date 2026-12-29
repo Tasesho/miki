@@ -30,7 +30,7 @@ The following actions can award the configured XP amount:
 - Adding a reaction to a member's message.
 - Replying to a member's message.
 - Directly mentioning a member.
-- Giving a consumable item, once the inventory flow is connected.
+- Giving a Café de Miki to another member with `/coffe regalar`.
 
 Message-based interactions share these anti-abuse limits:
 
