@@ -84,8 +84,8 @@ class Settings:
 
         gemini_monthly_limit = int(os.getenv("GEMINI_MONTHLY_LIMIT", "14900"))
         gemini_rpm_limit = int(os.getenv("GEMINI_RPM_LIMIT", "15"))
-        sleep_start_hour = int(os.getenv("MIKI_SLEEP_START_HOUR", "6"))
-        wake_hour = int(os.getenv("MIKI_WAKE_HOUR", "15"))
+        sleep_start_hour = int(os.getenv("MIKI_SLEEP_START_HOUR", "4"))
+        wake_hour = int(os.getenv("MIKI_WAKE_HOUR", "10"))
         if gemini_monthly_limit <= 0 or gemini_rpm_limit <= 0:
             raise ValueError("Gemini request limits must be positive integers.")
         if not 0 <= sleep_start_hour <= 23 or not 0 <= wake_hour <= 23:

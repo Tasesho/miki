@@ -75,7 +75,7 @@ class Basic(commands.Cog):
         embed.add_field(
             name="Horario",
             value=(
-                "Duerme de **06:00 a 15:00** según la zona horaria configurada. "
+                "Duerme de **04:00 a 10:00** según la zona horaria configurada. "
                 "Durante ese horario responde con su mensaje de sueño y no usa la API."
             ),
             inline=False,

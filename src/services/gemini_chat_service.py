@@ -84,21 +84,33 @@ class GeminiChatService:
 
     @staticmethod
     def _address_user(user_id: int, text: str) -> str:
-        if user_id == CREATOR_USER_ID:
-            if text.lstrip().casefold().startswith(("padre", "creador")):
-                return text
-            return f"Padre (｡•̀ᴗ-)✧\n\n{text}"
         return text
 
     @staticmethod
     def _system_prompt_for(user_id: int) -> str:
-        if user_id == CREATOR_USER_ID:
-            return (
-                f"{SYSTEM_PROMPT}\n\n"
-                "Lore familiar: este usuario es tu padre y creador. La relación es cariñosa y "
-                "familiar, nunca romántica. Cuando te dirijas a él, llámalo padre o creador."
-            )
         return SYSTEM_PROMPT
+
+    @staticmethod
+    def _creator_question_reply(message: str) -> str | None:
+        normalized = " ".join(message.casefold().split())
+        asks_who = any(
+            phrase in normalized
+            for phrase in (
+                "quien es tu creador",
+                "quién es tu creador",
+                "quien te creo",
+                "quién te creó",
+                "quien te creó",
+                "quién te creo",
+                "quien te hizo",
+                "quién te hizo",
+                "quien te desarrollo",
+                "quién te desarrolló",
+                "quien te programo",
+                "quién te programó",
+            )
+        )
+        return f"Mi creador es el usuario de Discord con ID {CREATOR_USER_ID}." if asks_who else None
 
     def is_sleeping(self, now: datetime | None = None) -> bool:
         hour = (now or self.local_now()).hour
@@ -169,6 +181,13 @@ class GeminiChatService:
 
     async def reply(self, user_id: int, prompt: str) -> dict:
         now = self.local_now()
+        creator_reply = self._creator_question_reply(prompt)
+        if creator_reply:
+            return {
+                "text": creator_reply,
+                "status": await self.status(now),
+                "error": None,
+            }
         if self.is_sleeping(now):
             return {
                 "text": self._address_user(user_id, SLEEP_RESPONSE),
