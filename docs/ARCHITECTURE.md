@@ -11,7 +11,7 @@ Miki uses one codebase for development, staging, and production. Runtime behavio
 - `src/services/`: business logic reusable across Discord modules.
 - `src/repositories/`: data access boundaries. SQL belongs here, not in commands.
 - `src/database/`: SQLite connection and migration runner.
-- `src/setup/`: future interactive setup flow primitives. No setup command is registered yet.
+- `src/setup/`: interactive setup flow components used by `/setup start` and `/setup coffe`.
 
 The SQLite connection exposes the project's async database interface through a
 small `sqlite3` facade. This keeps repository APIs asynchronous while avoiding the

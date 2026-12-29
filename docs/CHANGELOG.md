@@ -2,7 +2,7 @@
 
 This document records releases of **Miki** and their changes.
 
-## [3.1.0] - CI/CD and Miki AI behavior updates (2026-12-29)
+## [3.1.0] - CI/CD compatibility (2026-12-29)
 
 - **CI/CD**: Added GitHub Actions checks, GHCR image publishing, and automatic deployment to the homelab through a self-hosted runner.
 - **Miki AI**: Removed the automatic parental form of address for the creator and instructed Miki not to use it as a term of address.
@@ -117,8 +117,8 @@ This document records releases of **Miki** and their changes.
 - **Refactor**: `fortune_loop` now uses a synonym list (`general`, `chat`, `lobby`) for smarter channel detection.
 - **Fix**: The bot no longer sends fortune messages to incorrect channels if a "general" channel is not found.
 - **Fix**: Corrected silent syntax errors in the `events.py` module that could prevent loops from running.
-- **Docs**: Updated `README.md` and `!ayuda` command to reflect all current features and commands.
-- **Docs**: Added a note in `README.md` about the future migration to Slash Commands.
+- **Docs**: Updated `../README.md` and `!ayuda` command to reflect all current features and commands.
+- **Docs**: Added a note in `../README.md` about the future migration to Slash Commands.
 
 ## [1.5.0] - 2026-04-28
 - **New Command**: `!tiempo <city>` - Alternative weather command for better accessibility

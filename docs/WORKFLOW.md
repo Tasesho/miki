@@ -6,10 +6,9 @@ Recommended flow:
 
 1. `feature/*`: isolated changes.
 2. `dev`: tested with the development bot and private test server.
-3. `staging`: release candidate using staging environment variables.
-4. `main`: production.
+3. `main`: production.
 
-Keep `main` deployable. Merge forward through `dev -> staging -> main`.
+Keep `main` deployable. Merge tested changes from `dev` into `main`.
 
 ## Environments
 
@@ -44,8 +43,7 @@ DATABASE_PATH=/app/data/miki.db
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install pytest==8.4.0 pytest-asyncio==1.0.0 ruff==0.11.13
+python -m pip install -e '.[dev]'
 cp .env.example .env
 python src/bot.py
 ```
@@ -72,7 +70,8 @@ docker compose logs -f miki-bot
 docker compose down
 ```
 
-The container stores SQLite data in the `miki-data` volume at `/app/data/miki.db`.
+The container mounts the host's `./data` directory at `/app/data` for SQLite data
+and welcome-card assets.
 
 ## Deployment
 

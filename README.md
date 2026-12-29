@@ -1,69 +1,53 @@
 # Miki Discord Bot
 
-Miki is a Python Discord bot built with `discord.py`, SQLite, and Docker. The project uses modular Cogs, a shared service layer, repositories for data access, and environment-based configuration for development, staging, and production.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![CI/CD](https://github.com/Tasesho/miki/actions/workflows/cicd.yml/badge.svg?branch=main)](https://github.com/Tasesho/miki/actions/workflows/cicd.yml)
+[![Version 3.1.0](https://img.shields.io/badge/version-3.1.0-7f5fff)](docs/CHANGELOG.md)
 
-Current milestone: **3.1.0 CI/CD and Miki AI behavior updates**
+## Overview
 
-> [!IMPORTANT]
-> The Worlds schedule feature is temporary for the current tournament. After Worlds,
-> it will be rebuilt to support schedules and announcements for any sports or esports
-> competition. The current commands and data source are specific to League of Legends Worlds.
+Miki is a modular Discord bot built with Python, `discord.py`, SQLite, and Docker
+Compose. Its features include AI chat, community activity and Social Links, coffee
+events, Worlds schedules, and a welcome-card dashboard.
 
-## Requirements
+Miki's intended user-facing language is Latin American Spanish (Chile). Documentation
+and development are in American English. The AI prompt requests Spanish; it does not
+mechanically enforce Chile-specific vocabulary.
 
-- Python 3.11+
-- Docker and Docker Compose for container deployment
-- A Discord bot token
-- A Google AI Studio API key for Gemini chat
+## Current Milestone
 
-## Configuration
+**3.1.0 – CI/CD compatibility**
 
-Copy the example file and fill in your values:
+The latest entry in [CHANGELOG.md](docs/CHANGELOG.md).
 
-```bash
-cp .env.example .env
-```
+## Images
 
-Runtime environment variables:
+Coming soon.
 
-```env
-MIKI_ENV=development
-DISCORD_TOKEN=your_discord_bot_token
-DATABASE_PATH=data/miki-dev.db
-COMMAND_PREFIX=!
-LOG_LEVEL=INFO
-SOCIAL_LINK_BASE_XP=100
-SOCIAL_LINK_REACTION_XP=1
-COFFEE_EVENT_DURATION_SECONDS=30
-COFFEE_EVENT_MIN_WAIT_HOURS=1
-COFFEE_EVENT_CHANCE_DENOMINATOR=5
-WEATHER_API_KEY=
-GIPHY_API_KEY=
-GEMINI_API_KEY=your_google_ai_studio_api_key
-GEMINI_MODEL=gemini-2.5-flash
-GEMINI_MONTHLY_LIMIT=14900
-GEMINI_RPM_LIMIT=15
-MIKI_SLEEP_START_HOUR=4
-MIKI_WAKE_HOUR=10
-MIKI_TIMEZONE=America/Santiago
-```
+<!--
+![Miki profile picture](docs/assets/miki-profile.png)
+![Miki banner](docs/assets/banner.png)
+![Miki bot screenshot](docs/assets/bot-screenshot.png)
+-->
 
-Mention Miki in a server channel to start an AI conversation. She answers with a
-Discord embed and keeps a four-message in-memory window per user. Gemini usage is
-counted in SQLite; Miki sleeps from 04:00 to 10:00 in the configured timezone and
-stops calling the API at 90% monthly fatigue. `GEMINI_API_KEY` is obtained from
-Google AI Studio and is required to enable the AI module.
+## Features
 
-### Miki AI chat (3.0.0)
+### Miki AI Chat
 
-The AI module is loaded with the other Discord modules. It ignores ordinary
-messages and responds only when a user mentions Miki in a server channel. Enable
-the **Message Content Intent** in the Discord Developer Portal and grant Miki
-permission to view the channel, send messages, and embed links.
+Mention Miki in Discord to start a conversation with Gemini 2.5 Flash. She replies
+in an embed with her current fatigue phase and request usage. Conversation context
+keeps the latest four individual messages per user in process memory and is cleared
+when Miki restarts. Monthly usage is stored in SQLite. The default request limit is
+15 per minute; at 90% of the default monthly budget of 14,900 requests, Miki stops
+calling Gemini until the next month. Her default sleep window is 04:00–10:00 in
+`America/Santiago`; mentions during that time receive a sleep reply without an API
+call.
 
-Run `/tutorial_ia` in Discord for an ephemeral quick guide to starting a chat,
-the request and monthly limits, Miki's short memory, and her sleep schedule. The
-command is also listed in `/ayuda`.
+Miki's prompt allows casual conversation, technology, games, anime, music, studies,
+and daily life. It asks her to avoid erotic roleplay, romance, partner simulation,
+emotional dependency, extended roleplay, and D&D campaigns. Some common boundary
+phrases receive fixed replies. Generated traditional Unicode emoji are filtered.
+See [AI behavior](docs/AI_behavior.md) for implementation details and TODOs.
 
 Example prompts:
 
@@ -72,46 +56,6 @@ Example prompts:
 @Miki recommend an anime
 @Miki what did I just ask you?
 ```
-
-Miki uses Gemini 2.5 Flash with a per-user rolling window of four individual
-messages. The window is volatile and is cleared on restart. Her system prompt
-supports casual conversation, technology, games, anime, music, studies, and daily
-life. It disallows erotic roleplay, romance, partner simulation, emotional
-dependency, long roleplay, and D&D campaigns. Detected romantic advances and long
-roleplay requests receive the predefined responses from `MIKIV2.md`. Generated
-responses are filtered to remove traditional Unicode emoji and use kaomojis.
-
-Usage is shared across the bot instance and persisted in SQLite at
-`DATABASE_PATH`. The request limit is 15 per rolling minute. Monthly usage resets
-when the bot first checks the counter in a new month. Fatigue phases are Fresh
-(0–39%), Tired (40–69%), Critical (70–89%), and Coma (90–100%). At 90%, Miki
-stops making Gemini requests until the next month. During the configured sleep
-window, mentions receive the sleep message without an API request. At the wake
-hour, she announces that she is awake in the last AI channel used since startup.
-
-Miki does not reveal her creator's Discord user ID during ordinary conversation.
-If someone explicitly asks who created or programmed her, she responds with the
-configured creator ID `426917044223475713`.
-
-To test the integration, mention Miki with a casual question, follow up with a
-question that depends on the previous message, then try a romantic advance and a
-long D&D campaign request. Test the sleep behavior during the configured sleep
-hours. The fatigue counter and phase appear in each response embed. Functional
-and load testing are still required before this development milestone is treated
-as stable.
-
-`MIKI_ENV` supports `development`, `staging`, and `production`. The same codebase is used for all environments.
-
-## Local Development
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python src/bot.py
-```
-
-On Windows PowerShell, activate the venv with `.\.venv\Scripts\Activate.ps1`.
 
 ## Welcome Card Dashboard (´▽`)ノ
 
@@ -177,7 +121,57 @@ login sessions and OAuth state in process memory, so public deployment should us
 single Miki dashboard instance. Running multiple replicas will require shared session
 storage first. (ง'̀-'́)ง
 
-## Docker
+## How to Use
+
+### Chat with Miki
+
+Mention Miki in a server channel to start an AI conversation. She ignores ordinary
+messages that do not mention her. Enable **Message Content Intent** in the Discord
+Developer Portal and give Miki permission to view the channel, send messages, and
+embed links. Configure `GEMINI_API_KEY` to enable AI chat.
+
+### Welcome Card Dashboard
+
+The dashboard is part of Miki's bot process. Sign in with Discord as a server
+administrator to configure welcome cards in servers where Miki is present. See the
+[Welcome Card Dashboard](#welcome-card-dashboard) feature above for setup details.
+
+## Requirements
+
+### Runtime and Development Dependencies
+
+- Python 3.11 or newer.
+- Docker and Docker Compose for container deployment.
+- A Discord bot application and `DISCORD_TOKEN` to run Miki.
+- `GEMINI_API_KEY` to enable AI chat; the rest of the bot can load without it.
+- Project dependencies from `pyproject.toml`:
+  - `aiohttp==3.14.0`
+  - `discord.py==2.5.2`
+  - `Pillow==11.2.1`
+  - `python-dotenv==1.1.0`
+  - `tzdata>=2025.2`
+- Development tools from the `dev` extra: `pytest==8.4.0`, `pytest-asyncio==1.0.0`,
+  and `ruff==0.11.13`.
+
+Weather, GIF search, and the welcome-card dashboard use optional API or OAuth
+configuration. See `.env.example` for variable names. Keep real credentials in the
+ignored local `.env` file or GitHub Actions secrets; do not commit them.
+
+### Local Setup and Run
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+cp .env.example .env
+python src/bot.py
+```
+
+On Windows PowerShell, activate the environment with
+`.\.venv\Scripts\Activate.ps1` before installing dependencies and running Miki.
+Set a valid `DISCORD_TOKEN` in `.env` before starting the bot.
+
+### Docker
 
 ```bash
 docker compose up -d --build
@@ -185,130 +179,12 @@ docker compose logs -f miki-bot
 docker compose down
 ```
 
-Docker stores runtime data in the local `./data` directory mounted at `/app/data`.
-Welcome-card images and fonts are stored there as well.
+### Quality Checks
 
-## Quality Checks
+GitHub Actions runs the project checks on Python 3.11:
 
 ```bash
 ruff check .
 ruff format --check .
 pytest
 ```
-
-## Architecture
-
-```text
-src/
-├── app.py                     # Application container and dependency wiring
-├── bot.py                     # Discord entrypoint
-├── config.py                  # Environment configuration
-├── database/                  # SQLite connection and migrations
-├── modules/                   # Discord Cogs
-├── repositories/              # Data access layer
-├── services/                  # Reusable business logic
-└── setup/                     # Future interactive setup foundations
-```
-
-Further documentation:
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Social Links](docs/SOCIAL_LINKS.md)
-- [Development Workflow](docs/WORKFLOW.md)
-
-## Current Commands
-
-Miki currently provides slash commands for profile, weather, GIF search, leaderboard,
-configuration, Social Links, information, moderation cleanup, word history, and
-utility features. See [Social Links](docs/SOCIAL_LINKS.md) for the relationship rules
-and commands.
-
-### Worlds schedule
-
-> [!IMPORTANT]
-> This Worlds-only update is temporary. A future version will replace it with a
-> configurable competition module for sports and esports beyond Worlds.
-
-`/lol-schedule` shows every Worlds match scheduled for the current day in
-`America/Santiago`, in an embed with local and Discord-adjusted start times.
-Server administrators can use `/lol-schedule-setup` to choose a text channel and
-enable or disable automatic announcements. Miki posts once per day with matches
-between 12:00 and 13:59 Santiago time; days without matches are skipped.
-The setting is disabled until a channel is selected and announcements are enabled.
-
-Schedule data comes from the public LoL Esports website feed. This is an
-undocumented interface, so Riot may change it. The bot reports temporary feed
-errors in `/lol-schedule` and retries automatic delivery on the next minute.
-An optional `LOL_ESPORTS_API_KEY` environment variable overrides the website's
-public feed key if it changes.
-
-Social Link commands:
-
-```text
-/social-link view
-/social-link view user:@member
-/social-link list
-/info social-link
-/config social-link experiencia:10   # Admin only
-```
-
-## Café de Miki
-
-Miki incluye un sistema de cafés y eventos comunitarios llamado **Café de Miki**.
-Los cafés se guardan por servidor y usuario, por lo que no se
-mezclan entre servidores ni se pierden al reiniciar el bot.
-
-### Café de Miki
-
-El evento utiliza el canal general configurado mediante `/setup start`.
-
-1. Miki espera el cooldown mínimo configurado, una hora por defecto.
-2. Después realiza una sola tirada por minuto.
-3. Con el valor predeterminado, la probabilidad es `1/5` por minuto.
-4. Miki publica un mensaje con la reacción `☕` ya añadida.
-5. El primer usuario que reaccione con `☕` gana un Café de Miki.
-6. El mensaje se elimina automáticamente al terminar su duración.
-
-La reacción de Miki no cuenta como participación y las reacciones con otros
-emojis se ignoran. Un lock por servidor evita que dos usuarios ganen el mismo
-evento.
-
-### Inventario y comandos
-
-```text
-/coffe inventario
-/coffe usar
-/coffe regalar usuario:@usuario
-```
-
-- `/coffe inventario` muestra los cafés disponibles y la afinidad con Miki.
-- `/coffe usar` consume un café y otorga `50 XP` globales.
-- `/coffe regalar` entrega un café a otro usuario, otorga `+1` Social Link y
-  entrega `100 XP` al usuario que hace el regalo.
-- Regalarle un café a Miki aumenta la afinidad con Miki, pero no otorga XP global.
-- No se permiten regalos a uno mismo ni a otros bots.
-
-### Configuración desde Discord
-
-Los administradores pueden ejecutar:
-
-```text
-/setup coffe
-```
-
-El panel permite configurar por servidor:
-
-- Horas de espera mínima antes de volver a intentar un evento.
-- Duración del mensaje del evento en segundos.
-- Probabilidad `1/N` por minuto después del cooldown.
-- XP otorgada por regalar un café a otro usuario.
-
-Los valores iniciales del entorno son:
-
-```env
-COFFEE_EVENT_DURATION_SECONDS=30
-COFFEE_EVENT_MIN_WAIT_HOURS=1
-COFFEE_EVENT_CHANCE_DENOMINATOR=5
-```
-
-Para pruebas, el entorno local puede usar una duración menor, como `10` segundos.

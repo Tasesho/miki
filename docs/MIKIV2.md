@@ -64,7 +64,7 @@ Miki sleeps from 04:00 (inclusive) to 10:00 (exclusive) in `MIKI_TIMEZONE` (defa
 
 The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. Miki reveals creator ID `426917044223475713` only when explicitly asked who created or programmed her.
 
-Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
+Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `../README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
 
 
 ---
@@ -1088,7 +1088,7 @@ Miki sleeps from 04:00 (inclusive) to 10:00 (exclusive) in `MIKI_TIMEZONE` (defa
 
 The system prompt defines Miki's casual programmer personality and communication boundaries. It includes fixed responses for detected romantic advances and long roleplay requests, and filters traditional Unicode emoji from Gemini output. Miki reveals creator ID `426917044223475713` only when explicitly asked who created or programmed her.
 
-Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
+Configuration is provided by `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MONTHLY_LIMIT`, `GEMINI_RPM_LIMIT`, `MIKI_SLEEP_START_HOUR`, `MIKI_WAKE_HOUR`, and `MIKI_TIMEZONE`. See `../README.md` for setup and manual interaction instructions. Automated functional/load validation remains required before the milestone is considered stable.
 
 
 ---
