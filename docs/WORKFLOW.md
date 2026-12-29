@@ -98,6 +98,7 @@ without storing registry credentials. The compose file in that directory must us
 the version committed here. The workflow runs locally on the runner:
 
 ```bash
+git pull --ff-only origin main
 docker compose pull miki-bot
 docker compose up -d --no-build miki-bot
 ```

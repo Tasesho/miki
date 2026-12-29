@@ -5,7 +5,7 @@ This document records releases of **Miki** and their changes.
 ## [3.1.0] - CI/CD and Miki AI behavior updates (2026-12-29)
 
 - **CI/CD**: Added GitHub Actions checks, GHCR image publishing, and automatic deployment to the homelab through a self-hosted runner.
-- **Miki AI**: Made minor updates to Miki's AI behavior.
+- **Miki AI**: Removed the automatic parental form of address for the creator and instructed Miki not to use it as a term of address.
 
 ## [3.0.0] - Miki AI chat (2026-12-14)
 
